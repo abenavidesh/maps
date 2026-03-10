@@ -1,7 +1,7 @@
 import type { Feature, GeoJSON } from "../types";
 
 export type SvgPoint = { x: number; y: number }
-export type SvgPath = { d: string }
+export type SvgPath = { d: string, properties?: { [key: string]: any } | undefined }
 
 export function projectPoint(
   lon: number,
@@ -52,14 +52,14 @@ export function geoJsonToSvgPaths(
   zoom: number,
   tileOriginX: number,
   tileOriginY: number
-): SvgPath[] {
-  const paths: SvgPath[] = []
+): SvgPath[] & { properties?: { [key: string]: any } }[] {
+  const paths: SvgPath[] & { properties?: { [key: string]: any } }[] = []
 
   geojson.features.forEach(feature => {
     const polygons = extractCoords(feature)
     polygons.forEach(polygon => {
       const d = coordsToSvgPath(polygon, zoom, tileOriginX, tileOriginY)
-      if (d) paths.push({ d })
+      if (d) paths.push({ d, properties: feature.properties })
     })
   })
 

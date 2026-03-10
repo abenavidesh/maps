@@ -5,7 +5,7 @@ import { geoJsonToSvgPaths } from "./useMap/usemaps/mapSvg"
 import { MapOverlay } from "./useMap/usemaps/MapOverlay"
 
 function App() {
-  const zoom = 18 // esto puede cambiar dinámicamente
+  const zoom = 13 // esto puede cambiar dinámicamente
   const tiles = useTileUrls(costaRicaGeoJSON as unknown as GeoJSONInput, zoom)
 
   // Evitar errores si tiles aún no se calcularon
@@ -50,10 +50,16 @@ function App() {
           }}
         />
       ))}
-      <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1000 }}></div>
+      <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 800 }}></div>
       {/* Renderizar SVG encima */}
-      <MapOverlay paths={paths} width={width} height={height} />
-    </div>
+      <MapOverlay
+        paths={paths}
+        width={width}
+        height={height}
+        onSegmentClick={(properties) => console.log("Click en segmento:", properties)}
+        onSegmentMouseEnter={(properties) => console.log("Mouse enter en segmento:", properties)}
+        onSegmentMouseLeave={(properties) => console.log("Mouse leave en segmento:", properties)}
+/>    </div>
   )
 }
 

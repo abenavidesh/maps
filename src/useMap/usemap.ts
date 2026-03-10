@@ -26,6 +26,19 @@ export const ZOOM_LEVELS_DICT: { [description: string]: number } = {
   "Solo algunos servicios lo soportan": 19
 }
 
+export function getMapCenter(tiles: { offsetX: number; offsetY: number }[]) {
+  const minX = Math.min(...tiles.map(t => t.offsetX))
+  const maxX = Math.max(...tiles.map(t => t.offsetX))
+  const minY = Math.min(...tiles.map(t => t.offsetY))
+  const maxY = Math.max(...tiles.map(t => t.offsetY))
+
+  return {
+    x: (minX + maxX + 1) * 256 / 2,
+    y: (minY + maxY + 1) * 256 / 2
+  }
+}
+
+
   export function useTileUrls(geojson: GeoJSONInput | null, zoom: number) {
   return useMemo(() => {
     if (!geojson) return []

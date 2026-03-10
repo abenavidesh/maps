@@ -16,14 +16,18 @@ export interface BoundingBox {
 
 export type Position = [number, number] | [number, number, number] // lon, lat, (opcional alt)
 
-export type Geometry =
-  | { type: "Point"; coordinates: Position }
-  | { type: "MultiPoint"; coordinates: Position[] }
-  | { type: "LineString"; coordinates: Position[] }
-  | { type: "MultiLineString"; coordinates: Position[][] }
-  | { type: "Polygon"; coordinates: Position[][] }
-  | { type: "MultiPolygon"; coordinates: Position[][][] }
-  | { type: "GeometryCollection"; geometries: Geometry[] }
+export interface Geometry {
+  type:
+    | "Point"
+    | "LineString"
+    | "Polygon"
+    | "MultiPolygon"
+    | "MultiLineString"
+    | "MultiPoint"
+    | "GeometryCollection"
+  coordinates?: any // Puede ser más específico si se prefiere: Position | Position[] | Position[][] | Position[][][]
+  geometries?: Geometry[] // Solo para GeometryCollection
+}
 
 export type Feature = {
   type: "Feature"
